@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐹 Hello, Friends!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ffecd2 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .scene {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Speech Bubble */
+    .bubble {
+      background: white;
+      border-radius: 30px;
+      padding: 20px 40px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      position: relative;
+      animation: bubblePop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+      animation-delay: 1s;
+      opacity: 0;
+    }
+
+    .bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 18px solid white;
+    }
+
+    @keyframes bubblePop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .bubble h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f093fb, #f5576c, #fda085);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+
+    /* Hamster */
+    .hamster {
+      width: 220px;
+      height: 220px;
+      position: relative;
+      animation: hamsterBounce 2s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .hamster:hover {
+      transform: scale(1.1);
+    }
+
+    .hamster:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes hamsterBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Body */
+    .body {
+      width: 180px;
+      height: 160px;
+      background: #f4b860;
+      border-radius: 50% 50% 50% 50%;
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: inset -15px -10px 0 rgba(0,0,0,0.05);
+    }
+
+    .belly {
+      width: 120px;
+      height: 110px;
+      background: #fce4b8;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Head */
+    .head {
+      width: 150px;
+      height: 130px;
+      background: #f4b860;
+      border-radius: 50% 50% 45% 45%;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    /* Ears */
+    .ear {
+      width: 40px;
+      height: 40px;
+      background: #f4b860;
+      border-radius: 50%;
+      position: absolute;
+      top: 5px;
+      z-index: 1;
+    }
+
+    .ear::after {
+      content: '';
+      width: 26px;
+      height: 26px;
+      background: #f7a0b0;
+      border-radius: 50%;
+      position: absolute;
+      top: 7px;
+      left: 7px;
+    }
+
+    .ear.left { left: 18px; }
+    .ear.right { right: 18px; }
+
+    /* Eyes */
+    .eye {
+      width: 18px;
+      height: 20px;
+      background: #2c1810;
+      border-radius: 50%;
+      position: absolute;
+      top: 42px;
+      z-index: 3;
+      animation: blink 4s ease-in-out infinite;
+    }
+
+    .eye::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 4px;
+      left: 4px;
+    }
+
+    .eye.left { left: 52px; }
+    .eye.right { right: 52px; }
+
+    @keyframes blink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    /* Nose */
+    .nose {
+      width: 12px;
+      height: 10px;
+      background: #f7a0b0;
+      border-radius: 50%;
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    /* Mouth */
+    .mouth {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 20px;
+      height: 8px;
+    }
+
+    .mouth::before, .mouth::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 8px;
+      border-bottom: 2.5px solid #c47a5a;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .mouth::before { left: -2px; }
+    .mouth::after { right: -2px; }
+
+    /* Cheeks */
+    .cheek {
+      width: 28px;
+      height: 45px;
+      background: #fce4b8;
+      border-radius: 50%;
+      position: absolute;
+      top: 45px;
+      z-index: 3;
+    }
+
+    .cheek.left { left: 22px; }
+    .cheek.right { right: 22px; }
+
+    .cheek-blush {
+      width: 24px;
+      height: 16px;
+      background: rgba(255, 150, 150, 0.5);
+      border-radius: 50%;
+      position: absolute;
+      top: 68px;
+      z-index: 4;
+    }
+
+    .cheek-blush.left { left: 24px; }
+    .cheek-blush.right { right: 24px; }
+
+    /* Paws */
+    .paw {
+      width: 30px;
+      height: 20px;
+      background: #f4b860;
+      border-radius: 50% 50% 50% 50%;
+      position: absolute;
+      bottom: 12px;
+      z-index: 3;
+    }
+
+    .paw.left { left: 30px; transform: rotate(-10deg); }
+    .paw.right { right: 30px; transform: rotate(10deg); }
+
+    /* Wave animation for paw */
+    .paw.right {
+      animation: wave 1.5s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(10deg); }
+      25% { transform: rotate(30deg) translateY(-5px); }
+      75% { transform: rotate(-5deg); }
+    }
+
+    /* Floating hearts */
+    .hearts {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      top: -50px;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: floatHeart 3s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .heart:nth-child(1) { left: 0; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 250px; animation-delay: 1s; }
+    .heart:nth-child(3) { left: 50px; animation-delay: 2s; }
+    .heart:nth-child(4) { right: 10px; animation-delay: 0.5s; }
+    .heart:nth-child(5) { left: 130px; animation-delay: 1.5s; }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(0); opacity: 0; }
+      20% { opacity: 0.8; transform: translateY(-20px) scale(1); }
+      100% { transform: translateY(-120px) scale(0.5); opacity: 0; }
+    }
+
+    /* Sunflower seeds scattered */
+    .seeds {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      animation: fadeIn 1s ease both;
+      animation-delay: 1.5s;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Footer */
+    .footer {
+      position: fixed;
+      bottom: 20px;
+      font-size: 0.85rem;
+      color: rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease both;
+      animation-delay: 2s;
+      opacity: 0;
+    }
+
+    /* Click sparkle */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.5rem;
+      animation: sparkleAnim 0.8s ease forwards;
+      z-index: 999;
+    }
+
+    @keyframes sparkleAnim {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1.5) rotate(45deg) translateY(-40px); opacity: 0; }
+    }
+
+    /* Squeek text */
+    .squeek {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      font-weight: 900;
+      color: #f5576c;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .squeek.show {
+      animation: squeekAnim 1s ease forwards;
+    }
+
+    @keyframes squeekAnim {
+      0% { opacity: 0; transform: translateX(-50%) translateY(0) scale(0.5); }
+      30% { opacity: 1; transform: translateX(-50%) translateY(-10px) scale(1.2); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(0.8); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="bubble">
+      <h1>HELLO, Friends!</h1>
+    </div>
+
+    <div class="hamster" id="hamster" onclick="squeek()">
+      <div class="hearts">
+        <span class="heart">💕</span>
+        <span class="heart">💖</span>
+        <span class="heart">✨</span>
+        <span class="heart">💗</span>
+        <span class="heart">🌸</span>
+      </div>
+
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+
+      <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="cheek left"></div>
+        <div class="cheek right"></div>
+        <div class="cheek-blush left"></div>
+        <div class="cheek-blush right"></div>
+        <div class="nose"></div>
+        <div class="mouth"></div>
+      </div>
+
+      <div class="body">
+        <div class="belly"></div>
+      </div>
+
+      <div class="paw left"></div>
+      <div class="paw right"></div>
+
+      <div class="squeek" id="squeek">squeak!</div>
+    </div>
+
+    <div class="seeds">🌻 🌻 🌻</div>
+  </div>
+
+  <div class="footer">click the hamster 🐹</div>
+
+  <script>
+    const emojis = ['✨', '💕', '🌸', '⭐', '💖', '🐹', '🌻'];
+
+    function squeek() {
+      // Squeek text
+      const s = document.getElementById('squeek');
+      s.classList.remove('show');
+      void s.offsetWidth;
+      s.classList.add('show');
+
+      // Sparkles
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          sparkle.style.left = (event.clientX + (Math.random() - 0.5) * 80) + 'px';
+          sparkle.style.top = (event.clientY + (Math.random() - 0.5) * 80) + 'px';
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 800);
+        }, i * 80);
+      }
+    }
+  </script>
+</body>
+</html>
